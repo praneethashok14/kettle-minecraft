@@ -22,6 +22,7 @@ const float shadowDistance = 64.0;    //[32.0 48.0 64.0 96.0 128.0]
 #define BLACK_HOLE
 #define BLACK_HOLE_SIZE 1.0          //[0.5 0.75 1.0 1.25 1.5 2.0]
 #define BLACK_HOLE_DETAIL 1          //[0 1 2]
+#define BLACK_HOLE_ANIMATION 1.0     //[0.0 0.25 0.5 0.75 1.0 1.5 2.0 3.0 4.0]
 #define BLACK_HOLE_ROUNDS 3          //[0 1 3 6 12 30]
 #define WAVING_PLANTS
 #define WAVING_LEAVES
