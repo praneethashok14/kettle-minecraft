@@ -1,0 +1,5 @@
+#version 120
+#define OVERWORLD
+#define DISTANT
+#define WATER
+#include "/program/lit.fsh"
