@@ -36,8 +36,11 @@ The mod and the shader pack work on their own, but they are made to go together.
 
 Each folder holds its own source and build script. OneInventory and OneBar read two shaders and the item names from your own Minecraft 26.4.1 client jar.
 
-## Licences
+## Licence
 
-Kettle Shaders and the Kettle Shaders mod are MIT. OneInventory contains the Poppins font under the [SIL Open Font License](oneinventory/OFL.txt). OneInventory and OneBar include modified versions of Minecraft's own interface shaders, which belong to Mojang.
+All five projects are under the [MIT licence](LICENSE), except for these parts made by others:
+
+- OneInventory contains the Poppins font, under the [SIL Open Font License](oneinventory/OFL.txt).
+- The OneInventory and OneBar downloads include modified versions of Minecraft's own interface shaders. The original code in those belongs to Mojang.
 
 Not an official Minecraft product. Not approved by or associated with Mojang, Microsoft or Polyfrost.
