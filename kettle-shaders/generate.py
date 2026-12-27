@@ -48,6 +48,8 @@ for folder, dimension in (("world0", "OVERWORLD"), ("world-1", "NETHER"), ("worl
                 source = "screen"
             if name == "gbuffers_skytextured" and dimension == "END":
                 defines = ["TEXTURED", "GAIN 1.0", "END_SKYBOX"]
+            if name == "gbuffers_skytextured" and dimension == "NETHER":
+                defines = ["TEXTURED", "GAIN 2.2", "NETHER_SKYBOX"]
             lines = ["#version 120", f"#define {dimension}"] + [f"#define {d}" for d in defines]
             lines.append(f'#include "/program/{source}.{ext}"')
             with open(os.path.join(out, f"{name}.{ext}"), "w") as f:

@@ -11,14 +11,22 @@ varying vec3 view;
 varying vec4 tint;
 varying vec3 sunColor, ambientColor, zenithColor, horizonColor, glowColor;
 varying float day;
+varying vec3 place;  // on the turning sky, so that it stays the same for each star
 
 #include "/lib/sky.glsl"
 #include "/lib/clouds.glsl"
+#include "/lib/stars.glsl"
 
 void main() {
+    #if defined NETHER || (defined END && defined BLACK_HOLE)
+        discard;  // prepare has already painted the whole sky. Sky mods can draw the Overworld's sky disc here too, which would cover it.
+    #endif
     vec4 color;
     if (renderStage == MC_RENDER_STAGE_STARS) {
-        color = vec4(vec3(0.85, 0.92, 1.0) * tint.a * 0.9, tint.a) * (1.0 - rainStrength);
+        // Stars lie far apart and are tiny, so a quick wave over the sky gives each one a phase of its own.
+        vec3 w = normalize(place);
+        float phase = (1.7 * sin(w.x * 23.0 + 3.0 * w.y) + 1.9 * sin(w.y * 27.0 + 4.0 * w.z) + 1.3 * sin(w.z * 31.0 + 5.0 * w.x));
+        color = vec4(vec3(0.85, 0.92, 1.0) * tint.a * 0.9, tint.a) * (1.0 - rainStrength) * twinkle(phase, 1100.0, frameTimeCounter);
     } else if (renderStage == MC_RENDER_STAGE_SUNSET) {
         discard;
     } else {

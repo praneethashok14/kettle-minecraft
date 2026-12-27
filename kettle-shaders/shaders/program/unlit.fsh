@@ -8,8 +8,11 @@ varying vec4 tint;
 varying float dist;
 
 void main() {
+    #if defined NETHER_SKYBOX && defined BLINKING_STARS
+        discard;  // the backdrop draws blinking embers there; stars from a sky pack would stand still between them
+    #endif
     #ifdef END_SKYBOX
-        if (tint.r < 0.4) discard;  // prepare has already painted the End sky; keep only the End flash
+        if (dist > 150.0) discard;  // prepare has already painted the End sky; the corners of the game's sky box are further away than the End flash, which stays
     #endif
     vec4 color = tint;
     #ifdef TEXTURED

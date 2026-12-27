@@ -86,7 +86,11 @@ void main() {
     horizonColor = pal.horizon;
     glowColor = pal.glow;
 
-    vec3 lightDir = normalize(shadowLightPosition);
+    #if defined END && defined BLACK_HOLE
+        vec3 lightDir = holeDirection(frameTimeCounter) * mat3(gbufferModelViewInverse);
+    #else
+        vec3 lightDir = normalize(shadowLightPosition);
+    #endif
     float facing = max(dot(normal, lightDir), 0.0);
     #ifdef PARTICLE
         facing = 0.6;

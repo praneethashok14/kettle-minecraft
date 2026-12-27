@@ -1,5 +1,7 @@
 #include "/lib/settings.glsl"
 
+const float TAU = 6.2831853;
+
 float sq(float x) { return x * x; }
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 

@@ -1,6 +1,16 @@
 // The light and sky colours for the current time of day.
 // Needs: sunPosition, upPosition, rainStrength, and fogColor outside the Overworld.
 
+#ifdef END
+// Where the black hole in the End is. It circles the sky at the speed of the sun, but never sets: its height goes from 16 to 50 degrees.
+// time is frameTimeCounter, which starts over every hour, so the number of rounds per hour has to be whole.
+vec3 holeDirection(float time) {
+    float a = time * (TAU * BLACK_HOLE_ROUNDS / 3600.0);
+    vec3 ring = vec3(-cos(a), 0.0, sin(a)) * 0.8387 + vec3(0.0, 0.5446, 0.0);
+    return vec3(ring.x, 0.9563 * ring.y + 0.2924 * ring.z, 0.9563 * ring.z - 0.2924 * ring.y);  // tips the circle by 17 degrees
+}
+#endif
+
 struct Palette {
     vec3 sun;      // direct light from the sun or moon
     vec3 ambient;  // light from the open sky
@@ -51,10 +61,17 @@ Palette getPalette() {
         p.day = 0.0;
         p.low = 0.0;
     #else
-        p.sun = vec3(0.26, 0.20, 0.36);
-        p.ambient = vec3(0.13, 0.115, 0.175);
-        p.zenith = vec3(0.010, 0.007, 0.018);
-        p.horizon = vec3(0.034, 0.022, 0.052);
+        #ifdef BLACK_HOLE
+            p.sun = vec3(0.50, 0.31, 0.74);  // shines from the ring around the black hole, see lit.vsh
+            p.ambient = vec3(0.140, 0.100, 0.235);
+            p.zenith = vec3(0.052, 0.030, 0.145);
+            p.horizon = vec3(0.215, 0.105, 0.405);
+        #else
+            p.sun = vec3(0.26, 0.20, 0.36);
+            p.ambient = vec3(0.13, 0.115, 0.175);
+            p.zenith = vec3(0.010, 0.007, 0.018);
+            p.horizon = vec3(0.034, 0.022, 0.052);
+        #endif
         p.glow = vec3(0.0);
         p.day = 0.0;
         p.low = 0.0;
