@@ -2,13 +2,17 @@
 
 Shaders, a sky and a cleaner interface for Minecraft Java, light enough for a laptop that could boil your tea. Made and tested on Minecraft 26.4.1 with Fabric.
 
-**[Download the latest release](../../releases/latest)**
+**Downloads:**
+
+- [Kettle Shaders 1.1.1](../../releases/tag/kettle-shaders-1.1.1)
+- [Kettle Skies 1.1](../../releases/tag/kettle-skies-1.1)
+- [Kettle Shaders (mod), OneInventory and OneBar 1.0](../../releases/tag/v1.0)
 
 | Project | What it does | Needs | Goes in |
 |---|---|---|---|
-| [Kettle Shaders](kettle-shaders) | Realistic but lightweight shader pack: water reflections, soft light and haze, northern lights, Distant Horizons support | Iris 1.12.5 | `shaderpacks` |
+| [Kettle Shaders](kettle-shaders) | Realistic but lightweight shader pack: water reflections, soft light and haze, northern lights, a black hole in the End, Distant Horizons support | Iris 1.12.5 | `shaderpacks` |
 | [Kettle Shaders (mod)](kettle-shaders-mod) | Makes Iris shader packs lighter by re-using the shadow map for a few frames | Fabric, Iris 1.12.x (1.12.5 or later), Sodium | `mods` |
-| [Kettle Skies](kettle-skies) | Soft, realistic skies with a Milky Way that never sets, and northern lights | Skyboxify | `resourcepacks` |
+| [Kettle Skies](kettle-skies) | Soft, realistic skies with a Milky Way that never sets, northern lights and blinking stars | Skyboxify | `resourcepacks` |
 | [OneInventory](oneinventory) | OneClient-style inventory, container screens and tooltips | nothing | `resourcepacks` |
 | [OneBar](onebar) | OneClient-style hotbar that matches OneInventory | nothing | `resourcepacks` |
 
